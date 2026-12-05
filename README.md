@@ -2,7 +2,55 @@
 
 Glassmorphic portfolio site with flashlight-reveal hero, liquid glass UI, scroll animations, and live Play Store data integration.
 
-## Quick Start
+## Version flag (v1 / v2)
+
+`config.json` decides what the GitHub Pages workflow deploys:
+
+| `siteVersion` | Root `/` | `/v2/` |
+| --- | --- | --- |
+| `1` | current v1 | v2 preview, `noindex` |
+| `2` | v2 | not deployed |
+
+v1 files stay in the repo either way, so rolling back is a one-line change.
+
+```bash
+# local deploy assemble
+node scripts/build-site.js
+
+# serve the assembled artifact
+python3 -m http.server 8080 -d _site
+# preview: http://localhost:8080/v2/
+# live v1: http://localhost:8080/
+```
+
+The workflow runs `node build.js` (v1 data), then `node scripts/build-site.js` (v1 root + v2 preview or v2 root), and uploads `_site/`.
+
+## V2 — SEO-first portfolio
+
+The v2 build lives in `v2/` and is fully static HTML at runtime:
+
+- `v2/src/content.js` — single source of truth: facts, apps, posts, experience, FAQ, stats
+- `v2/src/build.js` — static page generator (20 pages + sitemap, robots, `llms.txt`, feed, manifest)
+- `v2/assets/css/` — source styles; the build concatenates them into `site.css`
+- `v2/assets/js/site.js` — vanilla interactions (reveals, counters, tilt, filters, lightbox, menu, form)
+- `v2/assets/apps/` — local app icons and screenshots
+- `v2/assets/fonts/` — self-hosted Space Grotesk + JetBrains Mono
+
+Useful commands:
+
+```bash
+# rebuild local app icons/screenshots from Google Play (one-off asset pipeline)
+node scripts/fetch-assets.js
+
+# build v2 at the site root for a live-mode check
+node v2/src/build.js --out /tmp/v2-live --base / --mode live
+```
+
+The resume PDF at `v2/assets/aman-kushwaha-android-developer-resume.pdf` is generated from the `/resume/` page with Chrome print-to-PDF using the A4 print stylesheet. Regenerate it after changing resume content.
+
+SEO output per page: canonical, title/description, Open Graph/Twitter, JSON-LD (`Person`, `ProfilePage`, `SoftwareApplication`, `BlogPosting`, `FAQPage`, `BreadcrumbList`), plus `sitemap.xml`, `robots.txt`, `llms.txt`, `feed.xml`, and `site.webmanifest`.
+
+## Quick Start (v1)
 
 1. Edit `data.json` with your details
 2. Run `npm run build`

@@ -34,10 +34,13 @@ jobs:
       - name: Build data.js from data.json
         run: node build.js
 
+      - name: Assemble site (v1 root + v2 preview, or v2 root)
+        run: node scripts/build-site.js
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
   deploy:
     needs: build
