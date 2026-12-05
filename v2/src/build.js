@@ -41,6 +41,10 @@ const ORIGIN = SITE.url.replace(/\/+$/, "");
 // Newest writing first everywhere.
 POSTS.sort((a, b) => String(b.date).localeCompare(String(a.date)));
 
+// Hidden apps stay in content.js/assets for easy restoration, but never render
+// or enter the sitemap, schema, llms.txt, filters, or related-project lists.
+const PUBLIC_APPS = APPS.filter((app) => !app.hidden);
+
 // Safety: never let a bad --out wipe the source tree.
 if (OUT === path.resolve(__dirname, "..") || OUT === path.resolve(__dirname, "..", "src")) {
   throw new Error(`Refusing to write into source directory: ${OUT}`);
@@ -476,7 +480,7 @@ function breadcrumbs(items) {
 
 /* ---------------- hero ---------------- */
 function heroRobot() {
-  const featured = APPS.filter((a) => a.featured).slice(0, 4);
+  const featured = PUBLIC_APPS.filter((a) => a.featured).slice(0, 4);
   return `<div class="hero-visual" data-reveal>
     <div class="orbit orbit-1" aria-hidden="true"></div>
     <div class="orbit orbit-2" aria-hidden="true"></div>
@@ -613,7 +617,7 @@ function aboutTeaser() {
 }
 
 function workSection() {
-  const featured = APPS.filter((a) => a.featured);
+  const featured = PUBLIC_APPS.filter((a) => a.featured);
   return `<section class="section" id="work">
     <div class="container">
       ${sectionHead("02 / Selected work", "Apps shipped & used by millions.", "A sample of the production apps I have worked on. Every card links to a full case study.")}
@@ -621,7 +625,7 @@ function workSection() {
         ${featured.map((a, i) => appCard(a, i)).join("")}
       </div>
       <div class="section-cta" data-reveal>
-        <a class="btn btn-ghost magnetic" href="${href("projects/")}">View all 10 projects ${ICONS.arrow}</a>
+        <a class="btn btn-ghost magnetic" href="${href("projects/")}">View all ${PUBLIC_APPS.length} case studies ${ICONS.arrow}</a>
       </div>
     </div>
   </section>`;
@@ -805,13 +809,13 @@ function renderAbout() {
 }
 
 function renderProjects() {
-  const filters = ["All", ...Array.from(new Set(APPS.map((a) => a.filter)))];
+  const filters = ["All", ...Array.from(new Set(PUBLIC_APPS.map((a) => a.filter)))];
   const body = `<section class="page-hero">
     <div class="container">
       ${breadcrumbs([{ name: "Home", path: "" }, { name: "Projects", path: "projects/" }])}
       <span class="section-kicker mono" data-reveal>Projects</span>
       <h1 data-reveal>Android apps built for<br /><span class="grad">the real world.</span></h1>
-      <p class="page-lede" data-reveal>Ten production Android apps across utilities, media, productivity, AI, and games — 18.5M+ combined installs. Every project has a case study with the problem, the approach, and the outcome.</p>
+      <p class="page-lede" data-reveal>Nine public case studies from a ten-app portfolio across utilities, media, productivity, AI, and games — 18.5M+ combined installs. Every case study covers the problem, the approach, and the outcome.</p>
       <p class="snapshot-note mono" data-reveal>Install and rating figures are Google Play snapshots, December 2026.</p>
     </div>
   </section>
@@ -820,16 +824,16 @@ function renderProjects() {
       <div class="filter-bar" data-reveal role="group" aria-label="Filter projects">
         ${filters.map((f, i) => `<button class="filter-btn mono${i === 0 ? " is-active" : ""}" data-filter="${esc(f)}" aria-pressed="${i === 0 ? "true" : "false"}">${esc(f)}</button>`).join("")}
       </div>
-      <div class="app-grid" id="project-grid">${APPS.map((a, i) => appCard(a, i)).join("")}</div>
+      <div class="app-grid" id="project-grid">${PUBLIC_APPS.map((a, i) => appCard(a, i)).join("")}</div>
       <p class="empty-state mono" id="empty-state" hidden>No projects in this category.</p>
     </div>
   </section>
   ${contactCta()}`;
   return page({
-    title: "Android App Projects by Aman Kushwaha — 10 Apps, 18.5M+ Installs",
-    description: "Explore 10 Android app case studies by Aman Kushwaha: Gallery (10M+), Voice Calculator (5M+), Show Caller, PDF Reader, Contacts, Street View, Arrow Escape, and more.",
+    title: "Android App Projects by Aman Kushwaha — 9 Case Studies, 18.5M+ Installs",
+    description: "Explore 9 Android app case studies by Aman Kushwaha: Gallery (10M+), Voice Calculator (5M+), Show Caller, PDF Reader, Contacts, Street View, Arrow Escape, and more.",
     pagePath: "projects/",
-    schemas: [itemListSchema(APPS), breadcrumbSchema([{ name: "Home", path: "" }, { name: "Projects", path: "projects/" }])],
+    schemas: [itemListSchema(PUBLIC_APPS), breadcrumbSchema([{ name: "Home", path: "" }, { name: "Projects", path: "projects/" }])],
     body,
     active: "projects",
     bodyClass: "page-projects",
@@ -837,7 +841,7 @@ function renderProjects() {
 }
 
 function renderProject(app) {
-  const related = APPS.filter((a) => a.slug !== app.slug).slice(0, 3);
+  const related = PUBLIC_APPS.filter((a) => a.slug !== app.slug).slice(0, 3);
   const playBlock = app.published
     ? `<a class="btn btn-primary magnetic" href="${app.playStoreUrl}" target="_blank" rel="noopener">${ICONS.play} Play Store</a>`
     : `<span class="btn btn-ghost is-disabled">${ICONS.play} No longer published</span>`;
@@ -939,7 +943,7 @@ function renderProject(app) {
 }
 
 function renderResume() {
-  const featured = APPS.filter((a) => a.featured);
+  const featured = PUBLIC_APPS.filter((a) => a.featured);
   const body = `<section class="page-hero resume-hero">
     <div class="container">
       ${breadcrumbs([{ name: "Home", path: "" }, { name: "Resume", path: "resume/" }])}
@@ -1249,7 +1253,7 @@ function renderLlms() {
     ["Writing", "blog/"],
     ["Contact", "contact/"],
     ...POSTS.map((p) => [p.title, `blog/${p.slug}/`]),
-    ...APPS.map((a) => [`${a.name} case study`, `projects/${a.slug}/`]),
+    ...PUBLIC_APPS.map((a) => [`${a.name} case study`, `projects/${a.slug}/`]),
   ];
   return `# Aman Kushwaha — Android Developer
 
@@ -1261,7 +1265,7 @@ function renderLlms() {
 - Location: Ankleshwar, Gujarat, India
 - Most recent role: Android Developer at Vasundhara Infotech LLP, Surat, Gujarat (Aug 2025 — Dec 2026)
 - Experience: 2+ years
-- Apps shipped: 10
+- Apps shipped: 10 (9 public case studies)
 - Combined installs: 18.5M+
 - Education: BCA, Veer Narmad South Gujarat University (2022–2025), 8.14 CGPA
 - Availability: ${SITE.availability}
@@ -1272,8 +1276,8 @@ function renderLlms() {
 ## Stack
 Kotlin, Jetpack Compose, XML layouts, Material 3, MVVM, Clean Architecture, Coroutines and Flow, Room, Retrofit, Firebase, AdMob, Gradle, Play Store releases, 16 KB page-size compatibility.
 
-## Apps shipped
-${APPS.map(
+## Public case studies
+${PUBLIC_APPS.map(
   (a) =>
     `- ${a.name} — ${a.installs} installs${a.rating === "New" ? ", new release" : `, ${a.rating}★`}, ${a.category}. ${a.tagline}`
 ).join("\n")}
@@ -1370,7 +1374,7 @@ function build() {
     { file: "index.html", path: "", html: renderHome(), sitemap: { path: "", priority: "1.0", changefreq: "weekly" } },
     { file: "about/index.html", path: "about/", html: renderAbout(), sitemap: { path: "about/", priority: "0.9" } },
     { file: "projects/index.html", path: "projects/", html: renderProjects(), sitemap: { path: "projects/", priority: "0.9" } },
-    ...APPS.map((app) => ({
+    ...PUBLIC_APPS.map((app) => ({
       file: `projects/${app.slug}/index.html`,
       path: `projects/${app.slug}/`,
       html: renderProject(app),

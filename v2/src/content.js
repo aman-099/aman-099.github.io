@@ -440,6 +440,7 @@ const APPS = [
     ratingCount: "—",
     published: true,
     featured: false,
+    hidden: true,
     playStoreId: "pickupline.lovemessages.flirting",
     playStoreUrl: "https://play.google.com/store/apps/details?id=pickupline.lovemessages.flirting",
     tagline: "1M+ installs. Offline-ready messages and sharing.",
@@ -696,7 +697,7 @@ const FAQ = [
   },
   {
     q: "What Android apps has Aman Kushwaha built?",
-    a: "His portfolio includes Gallery (10M+ installs), Voice Calculator (5M+), Show Caller ID (1M+), PDF Reader (1M+), Contacts (1M+), Flirty Messages (1M+), Street View (100K+), Arrow Escape (10K+), Video Downloader (10K+), and AI Live Voice Translator (5K+).",
+    a: "His public portfolio includes Gallery (10M+ installs), Voice Calculator (5M+), Show Caller ID (1M+), PDF Reader (1M+), Contacts (1M+), Street View (100K+), Arrow Escape (10K+), Video Downloader (10K+), and AI Live Voice Translator (5K+). That is 9 public case studies from a 10-app portfolio.",
   },
   {
     q: "Is Aman Kushwaha available for hire?",
