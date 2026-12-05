@@ -48,13 +48,13 @@ const EXPERIENCE = [
     company: "Vasundhara Infotech LLP",
     companyShort: "Vasundhara",
     location: "Surat, Gujarat",
-    date: "Aug 2025 — Present",
-    current: true,
+    date: "Aug 2025 — Dec 2026",
+    current: false,
     bullets: [
-      "Design and ship production Android apps in Kotlin with MVVM and Clean Architecture.",
+      "Designed and shipped production Android apps in Kotlin with MVVM and Clean Architecture.",
       "Modernized a 10-app portfolio (18.5M+ combined installs) and cleared Android 15+ 16 KB page-size blockers.",
-      "Own REST API integration, Firebase services, performance tuning, and end-to-end Play Store releases.",
-      "Use Firebase Crashlytics for production triage and root-cause analysis across live apps.",
+      "Owned REST API integration, Firebase services, performance tuning, and end-to-end Play Store releases.",
+      "Used Firebase Crashlytics for production triage and root-cause analysis across live apps.",
     ],
   },
   {

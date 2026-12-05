@@ -96,7 +96,6 @@ function personSchema() {
     url: abs(""),
     image: abs(SITE.ogImage),
     email: SITE.email,
-    worksFor: { "@type": "Organization", name: SITE.employer },
     alumniOf: {
       "@type": "CollegeOrUniversity",
       name: "Veer Narmad South Gujarat University",
@@ -588,10 +587,10 @@ function aboutTeaser() {
           <a class="text-link mono" href="${href("about/")}">More about me ${ICONS.arrow}</a>
         </article>
         <article class="bento-card">
-          <span class="bento-kicker mono">CURRENTLY</span>
+          <span class="bento-kicker mono">MOST RECENT ROLE</span>
           <h3>Android Developer</h3>
-          <p>${esc(SITE.employer)} · ${esc(SITE.employerLocation)}</p>
-          <span class="mini-status"><span class="status-dot"></span>Shipping production apps</span>
+          <p>${esc(SITE.employer)} · ${esc(SITE.employerLocation)}<br /><span class="mono">Aug 2025 — Dec 2026</span></p>
+          <span class="mini-status"><span class="status-dot"></span>Open to new roles</span>
         </article>
         <article class="bento-card bento-stat">
           <span class="bento-kicker mono">PORTFOLIO REACH</span>
@@ -757,7 +756,7 @@ function renderAbout() {
     <div class="container about-layout">
       <div class="prose" data-reveal>
         <h2>What I actually do</h2>
-        <p>I'm an Android developer at ${esc(SITE.employer)} in ${esc(SITE.employerLocation)}. Over the last 2+ years I've worked on 10 production apps with 18.5M+ combined installs, from mass-market utilities to media and AI apps.</p>
+        <p>I'm an Android developer based in ${esc(SITE.location)}. Over the last 2+ years I've worked on 10 production apps with 18.5M+ combined installs, most recently at ${esc(SITE.employer)} in ${esc(SITE.employerLocation)} — from mass-market utilities to media and AI apps.</p>
         <p>My day-to-day is Kotlin, Jetpack Compose, MVVM, and Clean Architecture. I care about the parts of Android that decide whether an app survives: ANRs, memory, background work, API changes, target SDK migrations, 16 KB page sizes, and Play Store release hygiene.</p>
         <p>I like small, clear solutions. I like crash reports that are actually read. I like shipping a change without breaking a screen someone else owns. That is the standard I optimize for.</p>
         <h2>What I'm good at</h2>
@@ -1260,7 +1259,7 @@ function renderLlms() {
 - Name: Aman Kushwaha
 - Role: Android Developer
 - Location: Ankleshwar, Gujarat, India
-- Current employer: Vasundhara Infotech LLP, Surat, Gujarat
+- Most recent role: Android Developer at Vasundhara Infotech LLP, Surat, Gujarat (Aug 2025 — Dec 2026)
 - Experience: 2+ years
 - Apps shipped: 10
 - Combined installs: 18.5M+

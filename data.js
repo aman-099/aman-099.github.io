@@ -5,7 +5,7 @@ window.DATA =
     "role": "Android Developer",
     "bio": [
       "I build Android apps the way good software should be built — <strong>fast, stable and a pleasure to use</strong>. I sweat the small stuff: ANRs, memory leaks, background services, and the last 5% of polish most people skip.",
-      "Currently shipping production Kotlin with <strong>MVVM</strong>, <strong>Clean Architecture</strong> and Android Jetpack at Vasundhara Infotech. 2+ years, 7+ apps on the Play Store, and fully remote-ready."
+      "Most recently shipped production Kotlin with <strong>MVVM</strong>, <strong>Clean Architecture</strong> and Android Jetpack at Vasundhara Infotech. 2+ years, 7+ apps on the Play Store, and fully remote-ready."
     ],
     "email": "kushwahaamanbhunna@gmail.com",
     "location": "Ankleshwar, Gujarat, India",
@@ -116,8 +116,8 @@ window.DATA =
     {
       "role": "Android Developer",
       "company": "Vasundhara Infotech LLP | Surat, Gujarat",
-      "date": "Aug 2025 — NOW",
-      "desc": "Designing and shipping production Android apps in Kotlin with MVVM. REST API integration, Firebase services, performance tuning, and end-to-end Play Store deployments in a remote-ready Agile/Scrum team."
+      "date": "Aug 2025 — Dec 2026",
+      "desc": "Designed and shipped production Android apps in Kotlin with MVVM. REST API integration, Firebase services, performance tuning, and end-to-end Play Store deployments in a remote-ready Agile/Scrum team."
     },
     {
       "role": "Android Developer",

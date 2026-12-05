@@ -128,7 +128,7 @@ function renderV1Llms() {
 - Name: Aman Kushwaha
 - Role: Android Developer
 - Location: Ankleshwar, Gujarat, India
-- Current employer: Vasundhara Infotech LLP, Surat, Gujarat
+- Most recent role: Android Developer at Vasundhara Infotech LLP, Surat, Gujarat (Aug 2025 — Dec 2026)
 - Experience: 2+ years
 - Apps shipped: 10
 - Combined installs: 18.5M+
