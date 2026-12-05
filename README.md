@@ -48,6 +48,8 @@ node v2/src/build.js --out /tmp/v2-live --base / --mode live
 
 The resume PDF at `v2/assets/aman-kushwaha-android-developer-resume.pdf` is generated from the `/resume/` page with Chrome print-to-PDF using the A4 print stylesheet. Regenerate it after changing resume content.
 
+The contact form posts to FormSubmit's AJAX endpoint. Submit it once from the live site and confirm the verification email sent to `kushwahaamanbhunna@gmail.com` before relying on it for real messages.
+
 SEO output per page: canonical, title/description, Open Graph/Twitter, JSON-LD (`Person`, `ProfilePage`, `SoftwareApplication`, `BlogPosting`, `FAQPage`, `BreadcrumbList`), plus `sitemap.xml`, `robots.txt`, `llms.txt`, `feed.xml`, and `site.webmanifest`.
 
 ## Quick Start (v1)
