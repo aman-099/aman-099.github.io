@@ -1,6 +1,6 @@
 # Portfolio — Android Developer
 
-Glassmorphic portfolio site with flashlight-reveal hero, liquid glass UI, scroll animations, and live Play Store data integration.
+Android developer portfolio with two deployable versions: the original glassmorphic v1 and the SEO-first static v2.
 
 ## Version flag (v1 / v2)
 
@@ -19,8 +19,8 @@ node scripts/build-site.js
 
 # serve the assembled artifact
 python3 -m http.server 8080 -d _site
-# preview: http://localhost:8080/v2/
-# live v1: http://localhost:8080/
+# siteVersion=2 (current): v2 at http://localhost:8080/
+# siteVersion=1: v1 at / and the v2 preview at /v2/
 ```
 
 The workflow runs `node build.js` (v1 data), then `node scripts/build-site.js` (v1 root + v2 preview or v2 root), and uploads `_site/`.
@@ -30,11 +30,13 @@ The workflow runs `node build.js` (v1 data), then `node scripts/build-site.js` (
 The v2 build lives in `v2/` and is fully static HTML at runtime:
 
 - `v2/src/content.js` — single source of truth: facts, apps, posts, experience, FAQ, stats
-- `v2/src/build.js` — static page generator (20 pages + sitemap, robots, `llms.txt`, feed, manifest)
+- `v2/src/build.js` — static page generator (19 pages + sitemap, robots, `llms.txt`, feed, manifest)
 - `v2/assets/css/` — source styles; the build concatenates them into `site.css`
 - `v2/assets/js/site.js` — vanilla interactions (reveals, counters, tilt, filters, lightbox, menu, form)
 - `v2/assets/apps/` — local app icons and screenshots
 - `v2/assets/fonts/` — self-hosted Space Grotesk + JetBrains Mono
+
+Apps with `hidden: true` in `content.js` are omitted from case-study pages, project grids, filters, related links, schema, `sitemap.xml`, and `llms.txt`. Their content and assets stay in place for easy restoration.
 
 Useful commands:
 
